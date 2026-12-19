@@ -3,7 +3,6 @@ import ApplicationServices
 
 final class Input {
     static let shared = Input()
-    let windows = Windows()
     private var gestures = Recognizer()
     private var options = Options()
     private var tap: CFMachPort?
@@ -22,13 +21,11 @@ final class Input {
         active = false
         if let tap { CGEvent.tapEnable(tap: tap, enable: false) }
         gestures = Recognizer()
-        windows.cancel()
     }
     func configure(_ value: Options) -> String? {
         if options != value {
             generation &+= 1
             gestures = Recognizer()
-            windows.cancel()
         }
         options = value
         if value.paused {
@@ -37,8 +34,6 @@ final class Input {
         }
         var types: [CGEventType] = [.leftMouseDown, .rightMouseDown]
         if value.holdPointer { types.append(.mouseMoved) }
-        if value.dividers { types += [.leftMouseDragged, .leftMouseUp] }
-        if value.dock || value.windows { types.append(.scrollWheel) }
         let mask = types.reduce(CGEventMask(0)) { $0 | (1 << $1.rawValue) }
         if let tap, !CFMachPortIsValid(tap) || mask != eventMask {
             if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
@@ -57,7 +52,7 @@ final class Input {
                         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
                             input.suspend()
                             DispatchQueue.main.async { input.failed?() }
-                        } else if input.handle(type, event) {
+                        } else if input.handle(type) {
                             return nil
                         }
                         return Unmanaged.passUnretained(event)
@@ -93,17 +88,15 @@ final class Input {
         observing = false
         suspend()
     }
-    private func handle(_ type: CGEventType, _ event: CGEvent) -> Bool {
+    private func handle(_ type: CGEventType) -> Bool {
         guard active else { return false }
         switch type {
         case .mouseMoved:
             return options.holdPointer && gestures.sliding
                 && ProcessInfo.processInfo.systemUptime - lastFrame < 0.13
-        case .scrollWheel:
-            return windows.scroll(event, options)
         default:
             if type == .leftMouseDown || type == .rightMouseDown { gestures.click() }
-            return options.dividers && windows.mouse(type, event.location)
+            return false
         }
     }
     // Quartz provides elapsed time only. No key event tap, key codes or typed text.

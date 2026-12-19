@@ -71,17 +71,6 @@ struct SettingsView: View {
             Text(title)
         }
     }
-    @ViewBuilder private func hint(_ name: String, value: String) -> some View {
-        if #available(macOS 13, *) {
-            LabeledContent(name, value: value)
-        } else {
-            HStack {
-                Text(name)
-                Spacer()
-                Text(value).foregroundColor(.secondary)
-            }
-        }
-    }
     private func choice<T: RawRepresentable & Hashable & CaseIterable>(
         _ label: String, _ icon: String, _ selection: Binding<T>
     ) -> some View where T.RawValue == String {
@@ -149,32 +138,6 @@ struct SettingsView: View {
             Text("Double-tap a corner with one finger. The edge width also sets the size of each corner.")
         }
     }
-    @ViewBuilder private var windows: some View {
-        Section {
-            Toggle(isOn: $prefs.value.windows) {
-                rowTitle("Tile windows", systemImage: "rectangle.split.2x1")
-            }
-            if prefs.value.windows {
-                hint("Swipe up", value: "Fill the screen")
-                hint("Swipe left or right", value: "Half")
-                hint("Swipe diagonally", value: "Quarter")
-                hint("Swipe down", value: "Restore or minimize")
-            }
-            Toggle("Resize adjacent windows together", isOn: $prefs.value.dividers)
-        } footer: {
-            Text("Swipe with two fingers over a title bar. Lift to place the window or slide back to cancel.")
-        }
-        Section {
-            Toggle(isOn: $prefs.value.dock) { rowTitle("Dock gestures", systemImage: "dock.rectangle") }
-            if prefs.value.dock {
-                hint("Swipe up", value: "Show windows")
-                hint("Swipe down", value: "Hide app")
-                hint("Swipe left or right", value: "Cycle windows")
-            }
-        } footer: {
-            Text("Swipe with two fingers over an app icon in the Dock.")
-        }
-    }
     @ViewBuilder private var general: some View {
         Section {
             if #available(macOS 13, *) {
@@ -217,8 +180,7 @@ struct SettingsView: View {
         let banner: CGFloat = prefs.notice.isEmpty && !prefs.value.paused ? 0 : 54
         switch prefs.tab {
         case 1: return 272 + banner
-        case 2: return 550 + banner - (prefs.value.windows ? 0 : 152) - (prefs.value.dock ? 0 : 114)
-        case 3: return (prefs.value.haptics ? 418 : 366) + (prefs.loginError.isEmpty ? 0 : 86) + banner
+        case 2: return (prefs.value.haptics ? 418 : 366) + (prefs.loginError.isEmpty ? 0 : 86) + banner
         default: return (prefs.value.bottom == .off ? 350 : prefs.value.bottom == .skip ? 448 : 480) + banner
         }
     }
@@ -226,7 +188,6 @@ struct SettingsView: View {
         switch prefs.tab {
         case 0: edges
         case 1: corners
-        case 2: windows
         default: general
         }
     }
@@ -235,8 +196,7 @@ struct SettingsView: View {
             Picker("Settings", selection: $prefs.tab) {
                 Text("Edges").tag(0)
                 Text("Corners").tag(1)
-                Text("Windows").tag(2)
-                Text("General").tag(3)
+                Text("General").tag(2)
             }.labelsHidden().pickerStyle(SegmentedPickerStyle()).fixedSize().padding(.top, 12).padding(
                 .bottom, 4)
             if !prefs.notice.isEmpty || prefs.value.paused {
@@ -262,7 +222,7 @@ struct SettingsView: View {
                         .padding(20).frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            if prefs.tab == 3 {
+            if prefs.tab == 2 {
                 Brand().frame(height: 38).padding(.bottom, 12)
             }
         }.frame(width: 466, height: contentHeight)

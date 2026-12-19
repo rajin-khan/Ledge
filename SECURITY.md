@@ -2,7 +2,7 @@
 
 Accessibility is a broad macOS permission. Review the app you install before granting it.
 
-Ledge processes pointer events, trackpad contacts and their estimated size, scroll gestures, held modifier flags and window information locally. It uses these to recognize gestures, post media keys and adjust windows. With Dock gestures enabled it reads the app URL under the pointer. It keeps up to 32 window references and their previous frames in memory.
+Ledge processes trackpad contacts, their estimated size, mouse clicks and held modifiers locally. It uses Accessibility to send media keys and shortcuts. With pointer hold enabled, it also checks mouse movement to keep the pointer still during slides. Ledge does not read the contents of other apps, inspect their windows or intercept scrolling.
 
 For edge and corner gestures, Ledge asks macOS how long it has been since a key press or release. It does not subscribe to keyboard events, read the characters you type or store key timings.
 

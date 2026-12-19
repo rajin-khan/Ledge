@@ -4,7 +4,7 @@ The universal app targets macOS 10.15 on Intel and macOS 11 on Apple silicon. Tr
 
 ## Choose one copy
 
-Find the DMG, ZIP and SHA256SUMS on the [releases page](https://github.com/rajin-khan/Ledge/releases). The 1.4.2 downloads have ad hoc signatures and lack Apple notarization. macOS may block the first launch. To check a download, run `shasum -a 256` followed by its filename and compare the result with the matching line in SHA256SUMS.
+Find the DMG, ZIP and SHA256SUMS on the [releases page](https://github.com/rajin-khan/Ledge/releases). The 1.5.0 downloads have ad hoc signatures and lack Apple notarization. macOS may block the first launch. To check a download, run `shasum -a 256` followed by its filename and compare the result with the matching line in SHA256SUMS.
 
 - **DMG**. Open the disk image, drag Ledge onto Applications and eject the image.
 - **ZIP**. Extract the archive and move Ledge.app to Applications.
@@ -26,6 +26,8 @@ On macOS 13 or later, use **General → Open at login** in Ledge. On earlier sys
 
 ## Update
 
+Version 1.5 removes the Windows tab. Ledge ignores the old window and Dock preferences. A corner previously assigned to **Center window** becomes **None**. You can assign a new action in Corners.
+
 Quit from the menu bar, replace the old app in the same folder, then reopen it. Ledge keeps its preferences in the same domain across releases. A change of signing identity can invalidate an existing Accessibility entry even when the switch looks on.
 
 If the warning stays visible after restarting, select only **Ledge** in the permission list, remove that entry with the minus button and use the plus button to add the installed copy. Authenticate in the macOS prompt. Reopen Ledge if necessary.
@@ -34,13 +36,12 @@ If the warning stays visible after restarting, select only **Ledge** in the perm
 
 | Symptom | Check |
 | --- | --- |
-| Two actions per gesture | Quit other utilities that bind the same edge or title bar. |
+| Two actions per gesture | Quit other utilities that bind the same edge or corner. |
 | Slide ignored after typing | Pause for 0.4 seconds, lift and start a new slide parallel to the edge. |
 | Accidental changes | Narrow Edge width, limit where side gestures start, or require Fn or Option. |
 | Trackpad unavailable | Connect the trackpad, click Retry, then relaunch if the active device changed. |
 | No haptics | Enable haptic feedback in General and click Try with a finger on the trackpad. Check the system trackpad settings. |
 | Seeking has no effect | Choose Skip tracks. Some players ignore relative seek commands. |
-| A window refuses to tile | Try a resizable window outside full screen. Apps can enforce a minimum size. |
 
 ## Uninstall
 

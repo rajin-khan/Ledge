@@ -13,7 +13,7 @@
 </p>
 
 > [!WARNING]
-> Apple has not notarized the 1.4.2 downloads. macOS may block first launch. You can [build a local copy](#build-from-source) with Xcode.
+> Apple has not notarized the 1.5.0 downloads. macOS may block first launch. You can [build a local copy](#build-from-source) with Xcode.
 
 <p align="center">
   <img src="Docs/Images/Edges.png" width="410" alt="Ledge edge assignments, width and sensitivity settings">
@@ -28,10 +28,8 @@ Ledge lives in the menu bar. Start a slide near an edge and macOS shows its usua
 | Slide across the top | Adjust the keyboard backlight |
 | Slide across the bottom | Seek in supported players, or switch to skipping tracks |
 | Double-tap the top right corner | Mute or unmute |
-| Swipe with two fingers over a title bar | Preview a tile, then lift to place the window |
-| Swipe with two fingers over a Dock icon | Show, hide or cycle through the app's windows |
 
-Ledge checks how much of the trackpad your hand covers and ignores broad touches. It also ignores edge slides and corner taps while you type and for 0.4 seconds afterward. Lift your hand and start a fresh slide. Ordinary clicks and scrolling still work.
+Ledge checks how much of the trackpad your hand covers and ignores broad touches. It also ignores edge slides and corner taps while you type and for 0.4 seconds afterward. Lift your hand and start a fresh slide. A second finger cancels the gesture until you lift. macOS handles scrolling.
 
 Hold **Shift and Option** for finer volume and brightness changes. Open **General** to try Light, Medium or Strong haptics. Choose **Pause Gestures** from the menu bar to take a break.
 
@@ -39,7 +37,7 @@ Hold **Shift and Option** for finer volume and brightness changes. Open **Genera
 
 Open the [latest release](https://github.com/rajin-khan/Ledge/releases/latest) and download the universal DMG. Drag Ledge into Applications, eject the disk image and open the installed app.
 
-Click **Open Settings** and review the [Accessibility permission](SECURITY.md). Ledge uses it to send media keys, hold the pointer during slides and move windows. See the [installation guide](Docs/Installation.md) for permissions, updates and troubleshooting.
+Click **Open Settings** and review the [Accessibility permission](SECURITY.md). Ledge uses it to send shortcuts and media keys and hold the pointer during slides. See the [installation guide](Docs/Installation.md) for permissions, updates and troubleshooting.
 
 ## Build from source
 

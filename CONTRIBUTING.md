@@ -23,8 +23,11 @@ The [macOS workflow](https://github.com/rajin-khan/Ledge/actions/workflows/macos
 | Edge movement, corner taps or activation thresholds | [Recognizer.swift](Sources/Core/Recognizer.swift) |
 | New preferences or saved settings | [Options.swift](Sources/Core/Options.swift) and [Settings.swift](Sources/App/Settings.swift) |
 | Trackpad input or haptics | [Touch.c](Sources/Platform/Touch.c) and [ContactFilter.h](Sources/Platform/ContactFilter.h) |
-| Window previews, resizing or Dock actions | [Windows.swift](Sources/Platform/Windows.swift) |
 | Icon or menu bar drawing | [Icon.swift](Tools/Icon.swift) and [MenuMark.swift](Sources/App/MenuMark.swift) |
+
+## Landing page
+
+The [site](site/) folder contains the static Vercel site. Open `site/index.html` to preview it. Satoshi loads from Fontshare. No JavaScript or package installation is required. Test the download link and narrow screens when changing the page.
 
 ## Proposing changes
 

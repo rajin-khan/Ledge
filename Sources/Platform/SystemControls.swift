@@ -65,7 +65,6 @@ enum SystemControls {
             }
         case .screenshot:
             NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Applications/Utilities/Screenshot.app"))
-        case .center: Input.shared.windows.centerFocused()
         case .off: break
         }
     }

@@ -32,10 +32,10 @@ The script signs the universal app with the hardened runtime, submits a temporar
 - Verify center movement, clicks and ordinary scrolling. Test each edge, the top right double-tap and the three haptic strengths.
 - With the keyboard idle, try a broad palm on each edge and corner, then roll onto a fingertip without lifting. Check that gestures resume only after lifting. Test a normal thumb and a light fingertip separately.
 - While typing, brush both side edges. Keep a finger down past the 400 ms delay and move again. Neither stroke should adjust a level or pulse. Lift and try a fresh slide, then type during a slide to verify cancellation.
-- Tile and restore a resizable window. Try a diagonal swipe, cancel a preview, resize a shared edge and cycle Dock windows.
+- Check that a second finger cancels a slide. Scroll over a title bar and a Dock icon and verify Ledge leaves both alone.
 - Check pause, resume, sleep, wake, login item registration and permission revocation.
 - Confirm the release archives contain no personal certificate, developer paths or unrelated files. A public Developer ID signature should identify the intended publisher.
 - For an ad hoc release, put a warning above the downloads explaining that macOS may block first launch. Link to the source build instructions.
 - Publish the verified DMG, app ZIP and their matching SHA256SUMS together. Describe any untested configurations in the release notes.
 
-The repository needs only the source, scripts, tests, documentation, icon resources and project configuration. Exclude .build and dist. No packaging step creates a repository or publishes a release.
+Update the versioned DMG and release links in `site/index.html` when publishing. Deploy only `site/` to Vercel. Exclude .build and dist. No packaging step creates a repository or publishes a release.

@@ -1,0 +1,88 @@
+@font-face{font-family:"La Belle Aurore";src:url(assets/la-belle-aurore-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#30303e;--soft:#585765;--paper:#fffcf5;--rule:#dedad2}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/24px Satoshi,sans-serif}
+h1,h2,p,figure,dl,dd{margin:0}
+p,dd{text-wrap:pretty;color:var(--soft)}
+main,footer{width:min(1080px,89%);margin:auto}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#a03b36}
+a:focus-visible{outline:3px solid #3869bd;outline-offset:4px}
+
+.skip{position:absolute;top:-80px;padding:12px;background:white}
+.skip:focus{top:8px}
+header,nav,.github{display:flex;align-items:center}
+header{width:min(1100px,90%);margin:auto;justify-content:space-between;padding:24px 0;font-size:16px;font-weight:700}
+header img{display:block}
+header a{text-decoration:none}
+nav{gap:32px}
+.github{gap:8px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #dedbd4}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100svh - 90px);text-align:center;padding:24px 0 64px}
+figure{width:min(800px,100%);aspect-ratio:800/330;position:relative;pointer-events:none;user-select:none}
+.lines,.drawing,figure span{position:absolute}
+.lines{inset:0;width:100%;overflow:visible;z-index:1}
+.drawing{width:72%;left:14%;top:-9.3%;height:auto}
+.mobile{display:none}
+.notes,figure span,.signature{font:400 30px/36px "La Belle Aurore",cursive;fill:currentColor}
+.keyboard{left:1%;top:7%;transform:rotate(-7deg)}
+.brightness{left:6%;top:38%;transform:rotate(4deg)}
+.volume{right:9%;top:20%;transform:rotate(6deg)}
+.seek{right:8%;bottom:9%;transform:rotate(-6deg)}
+h1{font-size:60px;line-height:1;font-weight:700;letter-spacing:-.05em;margin:40px 0 16px;text-wrap:balance}
+.intro{font-size:20px;line-height:28px;max-width:500px;text-wrap:balance}
+.ink{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
+.get{margin-top:24px}
+.links{display:flex;justify-content:center;font-weight:700;margin-bottom:16px}
+.links a{text-decoration:none}
+.download{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 24px;background:var(--ink);color:white;box-shadow:0 4px #dedbd7;transition:background .35s cubic-bezier(.32,.72,0,1)}
+.download svg{width:20px;stroke-width:2}
+.download:hover{background:#48475b;color:white}
+.download:active{transform:translateY(2px)}
+.get p{font-size:14px;line-height:20px;margin-top:4px}
+.reference,.setup,footer{border-top:1px solid var(--rule)}
+.reference{display:grid;grid-template-columns:1fr 1fr;gap:9%;padding:48px 0 64px}
+h2{font:700 36px/40px Satoshi,sans-serif;letter-spacing:-.035em;margin-bottom:16px}
+dt{font-weight:700;margin:24px 0 4px}
+kbd{border:1px solid var(--rule);border-radius:6px;background:white;box-shadow:0 2px var(--rule);padding:2px 4px;font:600 14px/20px Satoshi,sans-serif}
+.setup{display:grid;grid-template-columns:30% 1fr;gap:16px 24px;padding:48px 0}
+.setup p{grid-column:2;max-width:680px}
+strong{color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;gap:16px 24px;padding:24px 0 40px;font-size:14px;color:var(--soft)}
+footer{align-items:center}
+footer span{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:500}
+.signature{display:inline-block;transform:rotate(-2deg);text-decoration:none;color:var(--ink);font-size:24px;line-height:32px;padding-top:8px}
+.signature:hover{color:#a03b36}
+
+
+@media(max-width:900px),(max-height:790px){
+  figure{max-width:680px}figure span{font-size:24px;line-height:32px}
+  h1{font-size:48px;margin-top:32px}
+  header{padding:16px 0}
+  .hero{padding:16px 0 32px;min-height:calc(100svh - 74px)}
+  .reference{gap:5%}
+}
+@media(max-width:760px){
+  main,footer{width:min(89%,500px)}
+  header{font-size:14px}header img{width:96px}nav{gap:16px}
+  .github{padding:8px;gap:0;font-size:0;line-height:0}
+  .hero{min-height:0;padding:24px 0 40px}
+  figure{width:106%;max-width:430px;aspect-ratio:520/380}
+  .lines,figure span{display:none}
+  .drawing{width:100%;left:0;top:0;overflow:visible}
+  .mobile{display:inline}
+  h1{font-size:36px;line-height:40px;margin:12px 0;max-width:350px}
+  .intro{font-size:18px;line-height:28px}
+  .get p{margin:8px auto 0;text-wrap:balance}
+  .reference,.setup{display:block;padding:32px 0}
+  article+article{margin-top:40px}
+  .setup p+p{margin-top:16px}
+  h2{font-size:30px;line-height:36px}
+  footer span{width:100%}
+  footer{gap:12px}
+}
+
+@media(max-width:350px){nav{gap:12px}header img{width:80px}}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .hero{animation:appear .8s cubic-bezier(.32,.72,0,1)}
+}

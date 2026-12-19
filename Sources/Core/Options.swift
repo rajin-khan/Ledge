@@ -11,7 +11,19 @@ enum Action: String, Codable, CaseIterable {
     case expose = "App windows"
     case spotlight = "Spotlight"
     case screenshot = "Screenshot tools"
-    case center = "Center window"
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let name = try container.decode(String.self)
+        // Retire only this shortcut without resetting the other three or the user's settings.
+        if name == "Center window" {
+            self = .off
+        } else if let action = Action(rawValue: name) {
+            self = action
+        } else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unknown corner shortcut")
+        }
+    }
 }
 enum Bottom: String, Codable, CaseIterable {
     case off = "Off"
@@ -54,7 +66,7 @@ struct Options: Codable, Equatable {
         return strength
     }
     var corners: [Action] = [.off, .mute, .off, .off]
-    var windows = true, dock = true, dividers = true, paused = false
+    var paused = false
 
     static func load(_ data: Data?) -> Options {
         guard let data, let saved = try? JSONDecoder().decode(Self.self, from: data),

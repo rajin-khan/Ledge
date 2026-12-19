@@ -1,4 +1,3 @@
-import CoreGraphics
 import Foundation
 
 @main struct Tests {
@@ -74,19 +73,6 @@ import Foundation
         options.paused = true
         touch(0.98, 0.15)
         check(touch(0.98, 0.2) == nil, "paused")
-        let screen = CGRect(x: -1400, y: 34, width: 1400, height: 900)
-        check(Placement.target(3, 3) == nil, "cancel")
-        check(Placement.target(-80, 3) == .left, "left")
-        check(Placement.target(40, 55) == .topRight, "diagonal")
-        check(Placement.target(0, -80) == .back, "restore")
-        check(
-            Placement.topRight.frame(screen, original: .zero)
-                == CGRect(x: -700, y: 34, width: 700, height: 450), "upper right screen")
-        check(
-            Placement.bottomLeft.frame(screen, original: .zero)
-                == CGRect(x: -1400, y: 484, width: 700, height: 450), "lower left screen")
-        check(Placement.fill.frame(screen, original: .zero) == screen, "fill visible area")
-        check(Placement.back.frame(screen, original: .zero) == .zero, "original size")
         options = Options()
         engine = Recognizer()
         options.left = .sound
@@ -120,12 +106,6 @@ import Foundation
         touch(0.06, 0.26)
         check(touch(0.3, 0.5) == nil && !engine.sliding, "return to center")
         lift()
-        check(Placement.target(0, 70) == .fill, "upward swipe")
-        check(Placement.target(100, 0) == .right, "rightward swipe")
-        check(Placement.target(-80, -50) == .bottomLeft, "bottom left")
-        check(
-            Placement.center.frame(screen, original: CGRect(x: 0, y: 0, width: 400, height: 300)).origin
-                == CGPoint(x: -900, y: 334), "center on left display")
         let data = try! JSONEncoder().encode(options)
         check((try? JSONDecoder().decode(Options.self, from: data)) == options, "preference round trip")
         var feedback = try! JSONDecoder().decode(Options.self, from: data)
@@ -144,14 +124,29 @@ import Foundation
         check(feedback.feedback(at: 2, previous: 1) == .strong, "remember strength")
         feedback.paused = true
         check(feedback.feedback(at: 2, previous: 1) == nil, "paused")
-        let odd = CGRect(x: -1521, y: 31, width: 1521, height: 937)
-        let tl = Placement.topLeft.frame(odd, original: .zero)
-        let tr = Placement.topRight.frame(odd, original: .zero)
-        let bl = Placement.bottomLeft.frame(odd, original: .zero)
-        let br = Placement.bottomRight.frame(odd, original: .zero)
-        check(tl.maxX == tr.minX && bl.maxX == br.minX, "one vertical divider")
-        check(tl.maxY == bl.minY && tr.maxY == br.minY, "one horizontal divider")
-        check(tl.union(tr).union(bl).union(br) == odd, "odd display coverage")
+        // Recreate an upgrade with an old window shortcut in each possible corner.
+        var expected = feedback
+        expected.corners = [.spotlight, .mute, .play, .expose]
+        expected.sensitivity = 3
+        expected.width = 0.09
+        let encoded = try! JSONEncoder().encode(expected)
+        var legacy = try! JSONSerialization.jsonObject(with: encoded) as! [String: Any]
+        for key in ["windows", "dock", "dividers"] {
+            check(legacy[key] == nil, "retired setting omitted: \(key)")
+            legacy[key] = true
+        }
+        check(
+            Options.load(try! JSONSerialization.data(withJSONObject: legacy)) == expected, "upgrade from 1.4")
+        for i in expected.corners.indices {
+            var names = expected.corners.map { $0.rawValue }
+            names[i] = "Center window"
+            legacy["corners"] = names
+            var migrated = expected
+            migrated.corners[i] = .off
+            let actual = Options.load(try! JSONSerialization.data(withJSONObject: legacy))
+            check(actual == migrated, "only the retired corner changes")
+            check(Options.load(try! JSONEncoder().encode(actual)) == migrated, "save migrated settings")
+        }
         check(Options.load(nil) == Options(), "defaults")
         check(Options.load(Data("{}".utf8)) == Options(), "malformed preferences")
         var broken = Options()

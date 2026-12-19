@@ -15,6 +15,6 @@ Where did the gesture start? How many fingers did you use? Which settings did yo
 - Ledge version and installation method
 - macOS version, Mac model and trackpad type
 - Accessibility status
-- Other gesture or window management tools
+- Other trackpad utilities
 
 Remove private window titles, paths and account details from screenshots.

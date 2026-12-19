@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- Removed two-finger title bar and Dock gestures, window tiling and shared divider resizing. Ledge no longer subscribes to scrolling or dragging, inspects windows or keeps a window history.
+- Settings now has three tabs. Edges, Corners and General keep your existing preferences. If you assigned **Center window** to a corner, that corner now defaults to **None**. The other shortcuts still work.
+
 ## 1.4.2
 
 - Added the Ledge wordmark and app version to General settings. The README logo follows the reader's light or dark theme.

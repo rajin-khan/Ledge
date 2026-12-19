@@ -86,7 +86,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         prefs.refreshLogin()
         if paused || !access {
             Input.shared.suspend()
-            prefs.notice = paused ? "" : "Allow Ledge in Accessibility to send media keys and move windows."
+            prefs.notice = paused ? "" : "Allow Ledge in Accessibility to send media keys and shortcuts."
         } else {
             prefs.notice = Input.shared.configure(prefs.value) ?? ""
         }
@@ -175,7 +175,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
             else { fatalError("media keys") }
             print("Media key encoding passed. Seeking available: \(SystemControls.supportsSeek)")
             prefs.needsAccess = true
-            prefs.notice = "Allow Ledge in Accessibility to send media keys and move windows."
+            prefs.notice = "Allow Ledge in Accessibility to send media keys and shortcuts."
             window = makeWindow()
             window?.setFrameOrigin(NSPoint(x: -9000, y: 340))
             window?.orderBack(nil)
@@ -192,7 +192,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
                     v.cacheDisplay(in: v.bounds, to: b)
                     let file = URL(fileURLWithPath: folder).appendingPathComponent("settings-\(i).png")
                     try! b.representation(using: .png, properties: [:])!.write(to: file)
-                    if i < 4 { capture(i + 1) } else { exit(0) }
+                    if i < 3 { capture(i + 1) } else { exit(0) }
                 }
             }
             capture(0)

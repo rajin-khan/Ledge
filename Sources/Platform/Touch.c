@@ -7,7 +7,7 @@
 #include <time.h>
 
 // MultitouchSupport is private. Read only the leading fields of a single contact.
-// Multiple fingers cancel edge tracking. macOS scroll events handle window gestures.
+// Multiple fingers cancel edge tracking until lift.
 static ContactHandler deliver;
 // Publish width and generation together so queued events from an old session can be ignored.
 static _Atomic(uint64_t) configuration;
