@@ -23,6 +23,10 @@ Ledge lives in the menu bar. Start a slide near an edge and macOS shows its usua
 | Slide across the bottom | Seek in supported players, or switch to skipping tracks |
 | Double-tap the top right corner | Mute or unmute |
 
+<p align="center">
+  <img src="Docs/Images/Trackpad.png" width="660" alt="Trackpad gestures: slide along the top for keyboard light, left for brightness, right for volume and bottom to seek five seconds in either direction.">
+</p>
+
 Ledge checks how much of the trackpad your hand covers and ignores broad touches. It also ignores edge slides and corner taps while you type and for 0.4 seconds afterward. Lift your hand and start a fresh slide. A second finger cancels the gesture until you lift. macOS handles scrolling.
 
 Hold **Shift and Option** for finer volume and brightness changes. Open **General** to try Light, Medium or Strong haptics. Choose **Pause Gestures** from the menu bar to take a break.
