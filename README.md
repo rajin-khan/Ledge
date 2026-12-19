@@ -24,7 +24,10 @@ Ledge lives in the menu bar. Start a slide near an edge and macOS shows its usua
 | Double-tap the top right corner | Mute or unmute |
 
 <p align="center">
-  <img src="Docs/Images/Trackpad.png" width="660" alt="Trackpad gestures: slide along the top for keyboard light, left for brightness, right for volume and bottom to seek five seconds in either direction.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/TrackpadDark.svg">
+    <img src="Docs/Images/TrackpadLight.svg" width="660" alt="Trackpad gestures: slide along the top for keyboard light, left for brightness, right for volume and bottom to seek five seconds in either direction.">
+  </picture>
 </p>
 
 Ledge checks how much of the trackpad your hand covers and ignores broad touches. It also ignores edge slides and corner taps while you type and for 0.4 seconds afterward. Lift your hand and start a fresh slide. A second finger cancels the gesture until you lift. macOS handles scrolling.
