@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+
+- Added the Ledge wordmark and app version to General settings. The README logo follows the reader's light or dark theme.
+
 ## 1.4.1
 
 - Use contact size to reject likely palms on edges and corners even when the keyboard is idle. Once the contact is too broad, lift before trying again.

@@ -168,6 +168,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
     }
     #if SCREENSHOTS
         private func preview(_ folder: String) {
+            if CommandLine.arguments.contains("--light") { NSApp.appearance = NSAppearance(named: .aqua) }
             guard let down = SystemControls.mediaEvent(0, down: true, fine: false),
                 let up = SystemControls.mediaEvent(0, down: false, fine: false),
                 NSEvent(cgEvent: down)?.data1 == 0xa00, NSEvent(cgEvent: up)?.data1 == 0xb00

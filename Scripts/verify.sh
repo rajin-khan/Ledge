@@ -33,6 +33,10 @@ check_bundle() {
         }
     done
     cmp "$bundle/Contents/Resources/LICENSE" LICENSE
+    local asset
+    for asset in Trackpad.svg LeckerliOne-Regular.ttf OFL.txt; do
+        cmp "$bundle/Contents/Resources/$asset" "Resources/$asset"
+    done
     diff -qr "$app" "$bundle"
 }
 (cd "$folder" && shasum -a 256 -c SHA256SUMS)

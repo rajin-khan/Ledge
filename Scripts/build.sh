@@ -11,7 +11,7 @@ identifier=$(plutil -extract CFBundleIdentifier raw "$plist")
 app="$build/Ledge.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$plist" "$app/Contents/"
-cp Resources/Ledge.icns "$app/Contents/Resources/"
+cp Resources/{Ledge.icns,Trackpad.svg,LeckerliOne-Regular.ttf,OFL.txt} "$app/Contents/Resources/"
 cp LICENSE "$app/Contents/Resources/"
 case "${1:-native}" in
     native) archs=($(uname -m)); output=native ;;

@@ -1,7 +1,9 @@
-<p align="center">
-  <img src="Docs/Images/Icon.png" width="112" alt="A smiling silver trackpad">
-</p>
-<h1 align="center">Ledge</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/LedgeDark.svg">
+    <img src="Docs/Images/LedgeLight.svg" width="280" alt="Ledge">
+  </picture>
+</h1>
 <p align="center">Slide a finger along your Mac's trackpad to change the volume, dim the screen or skip a song.</p>
 <p align="center">macOS · Apple silicon and Intel · MIT</p>
 <p align="center">
@@ -11,7 +13,7 @@
 </p>
 
 > [!WARNING]
-> Apple has not notarized the 1.4.1 downloads. macOS may block first launch. You can [build a local copy](#build-from-source) with Xcode.
+> Apple has not notarized the 1.4.2 downloads. macOS may block first launch. You can [build a local copy](#build-from-source) with Xcode.
 
 <p align="center">
   <img src="Docs/Images/Edges.png" width="410" alt="Ledge edge assignments, width and sensitivity settings">
@@ -63,4 +65,6 @@ Apple's private MultitouchSupport and MediaRemote interfaces can change between 
 
 [Gestures and shortcuts](Docs/Gestures.md) · [Contributing](CONTRIBUTING.md) · [Architecture](Docs/Architecture.md) · [Packaging and releases](Docs/Releasing.md) · [Changes](CHANGELOG.md)
 
-Released under the [MIT license](LICENSE). Copyright © 2026 Rajin Khan.
+Ledge uses the [MIT license](LICENSE). Copyright © 2026 Rajin Khan.
+
+The wordmark uses [Leckerli One](https://fonts.google.com/specimen/Leckerli+One) by Gesine Todt. The bundled typeface uses the [SIL Open Font License](Resources/OFL.txt).

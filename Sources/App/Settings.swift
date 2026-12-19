@@ -218,7 +218,7 @@ struct SettingsView: View {
         switch prefs.tab {
         case 1: return 272 + banner
         case 2: return 550 + banner - (prefs.value.windows ? 0 : 152) - (prefs.value.dock ? 0 : 114)
-        case 3: return (prefs.value.haptics ? 382 : 330) + (prefs.loginError.isEmpty ? 0 : 86) + banner
+        case 3: return (prefs.value.haptics ? 418 : 366) + (prefs.loginError.isEmpty ? 0 : 86) + banner
         default: return (prefs.value.bottom == .off ? 350 : prefs.value.bottom == .skip ? 448 : 480) + banner
         }
     }
@@ -261,6 +261,9 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 12) { controls }
                         .padding(20).frame(maxWidth: .infinity, alignment: .leading)
                 }
+            }
+            if prefs.tab == 3 {
+                Brand().frame(height: 38).padding(.bottom, 12)
             }
         }.frame(width: 466, height: contentHeight)
             .preference(key: SettingsHeight.self, value: contentHeight)
