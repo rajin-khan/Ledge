@@ -49,7 +49,8 @@ kbd{border:1px solid var(--rule);border-radius:6px;background:white;box-shadow:0
 strong{color:var(--ink)}
 footer{display:flex;flex-wrap:wrap;gap:16px 24px;padding:24px 0 40px;font-size:14px;color:var(--soft)}
 footer{align-items:center}
-footer span{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:500}
+footer .credits{margin-right:auto}
+footer span{display:flex;align-items:center;gap:8px;font-weight:500}
 .signature{display:inline-block;transform:rotate(-2deg);text-decoration:none;color:var(--ink);font-size:24px;line-height:32px;padding-top:8px}
 .signature:hover{color:#a03b36}
 
@@ -77,7 +78,7 @@ footer span{display:flex;align-items:center;gap:8px;margin-right:auto;font-weigh
   article+article{margin-top:40px}
   .setup p+p{margin-top:16px}
   h2{font-size:30px;line-height:36px}
-  footer span{width:100%}
+  footer .credits{width:100%}
   footer{gap:12px}
 }
 

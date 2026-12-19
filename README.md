@@ -67,6 +67,10 @@ Apple's private MultitouchSupport and MediaRemote interfaces can change between 
 
 [Gestures and shortcuts](Docs/Gestures.md) · [Contributing](CONTRIBUTING.md) · [Architecture](Docs/Architecture.md) · [Packaging and releases](Docs/Releasing.md) · [Changes](CHANGELOG.md)
 
+## Credits
+
+[Brink](https://github.com/MuhammadaliMS/brink-releases) inspired Ledge. I loved being able to change the volume just by sliding a finger along the edge of my trackpad. Thanks to [@MuhammadaliMS](https://github.com/MuhammadaliMS) for building it.
+
 Ledge uses the [MIT license](LICENSE). Copyright © 2026 Rajin Khan.
 
 The wordmark uses [Leckerli One](https://fonts.google.com/specimen/Leckerli+One) by Gesine Todt. The bundled typeface uses the [SIL Open Font License](Resources/OFL.txt).
