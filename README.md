@@ -8,6 +8,7 @@
 <p align="center">macOS · Apple silicon and Intel · MIT</p>
 <p align="center">
   <a href="https://github.com/rajin-khan/Ledge/releases/latest"><strong>Download Ledge</strong></a> ·
+  <a href="https://ledge-mac.vercel.app">Website</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="Docs/Gestures.md">Gesture guide</a>
 </p>
