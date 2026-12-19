@@ -13,9 +13,6 @@
   <a href="Docs/Gestures.md">Gesture guide</a>
 </p>
 
-> [!WARNING]
-> Apple has not notarized the 1.5.0 downloads. macOS may block first launch. You can [build a local copy](#build-from-source) with Xcode.
-
 <p align="center">
   <img src="Docs/Images/Edges.png" width="410" alt="Ledge edge assignments, width and sensitivity settings">
 </p>
@@ -38,7 +35,10 @@ Hold **Shift and Option** for finer volume and brightness changes. Open **Genera
 
 Open the [latest release](https://github.com/rajin-khan/Ledge/releases/latest) and download the universal DMG. Drag Ledge into Applications, eject the disk image and open the installed app.
 
-Click **Open Settings** and review the [Accessibility permission](SECURITY.md). Ledge uses it to send shortcuts and media keys and hold the pointer during slides. See the [installation guide](Docs/Installation.md) for permissions, updates and troubleshooting.
+> [!NOTE]
+> The first time you open Ledge, macOS may ask for Accessibility access. Click **Open Settings**, then turn on **Ledge** under **Privacy & Security → Accessibility**. Ledge uses this [permission](SECURITY.md) to send media keys and shortcuts and keep the pointer still during slides.
+
+If macOS blocks the app before it opens, see the [installation guide](Docs/Installation.md#grant-access).
 
 ## Build from source
 
