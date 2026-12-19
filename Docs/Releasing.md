@@ -9,7 +9,17 @@
 
 The output folder is `dist/Ledge-<version>/`. It contains Ledge.app, a compressed DMG with an Applications shortcut, a ZIP of the app, and SHA256SUMS for the two archives. The verification script checks each architecture and its compiled minimum OS against Info.plist, bundle signatures, the license, the version, the shortcut and the app contents in both archives. It mounts the DMG read-only and ejects it afterward.
 
-Local packaging uses ad hoc signatures. It makes no uploads. A development build can use a specific signing identity with `SIGN_IDENTITY="Apple Development: …" make build`. Keep personal builds separate from release artifacts.
+Local packaging uses ad hoc signatures. The first build downloads Sparkle and verifies the pinned checksum. Packaging makes no uploads. A development build can use a specific signing identity with `SIGN_IDENTITY="Apple Development: …" make build`. Keep personal builds separate from release artifacts.
+
+## Publish a signed update
+
+1. Increment CFBundleVersion as well as the display version. Add plain text bullets under the matching version in CHANGELOG.md. Run `make package` or the notarized build below.
+2. Run `Scripts/appcast.sh` on the signing Mac. It verifies the archives and checks the public key against the Keychain account `local.rajin.Ledge`. It signs the ZIP and writes the signed feed to `site/appcast.xml`. Keep a secure backup of the signing key outside the repository. Losing the key means users may need a manual reinstall.
+3. Update the version links in `site/index.html`. Commit the site and feed with the release. Never edit a signed feed by hand. If the ZIP changes, repeat step 2.
+4. Publish the exact ZIP, DMG and checksums on GitHub under the corresponding v-prefixed tag. Compare the public assets with the local files before deploying `site/` on Vercel. The website and update feed deploy together.
+5. Test **Check for Updates…** from the current build and a previous updater-enabled build. The first release with Sparkle is 1.6.0. Older builds need a manual install.
+
+A fork needs its own feed, GitHub download URL, bundle ID and signing key. Use Sparkle's generate_keys tool with the new bundle ID as the account. Put only its public key in Info.plist.
 
 ## Developer ID distribution
 

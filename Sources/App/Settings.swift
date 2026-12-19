@@ -1,5 +1,6 @@
 import ApplicationServices
 import ServiceManagement
+import Sparkle
 import SwiftUI
 
 final class Preferences: ObservableObject {
@@ -17,6 +18,10 @@ final class Preferences: ObservableObject {
     @Published var login = false
     @Published var loginError = ""
     @Published var tab = 0
+    var updater: SPUUpdater?
+    @Published var automaticChecks = true {
+        didSet { updater?.automaticallyChecksForUpdates = automaticChecks }
+    }
     var changed: (() -> Void)?
     var resized: ((CGFloat) -> Void)?
     let demo: Bool
@@ -147,6 +152,7 @@ struct SettingsView: View {
                     .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             if !prefs.loginError.isEmpty { Text(prefs.loginError).foregroundColor(.secondary) }
+            Toggle("Automatically check for updates", isOn: $prefs.automaticChecks)
             Toggle("Hold pointer while sliding", isOn: $prefs.value.holdPointer)
         }
         Section {
@@ -180,7 +186,7 @@ struct SettingsView: View {
         let banner: CGFloat = prefs.notice.isEmpty && !prefs.value.paused ? 0 : 54
         switch prefs.tab {
         case 1: return 272 + banner
-        case 2: return (prefs.value.haptics ? 418 : 366) + (prefs.loginError.isEmpty ? 0 : 86) + banner
+        case 2: return (prefs.value.haptics ? 452 : 400) + (prefs.loginError.isEmpty ? 0 : 86) + banner
         default: return (prefs.value.bottom == .off ? 350 : prefs.value.bottom == .skip ? 448 : 480) + banner
         }
     }

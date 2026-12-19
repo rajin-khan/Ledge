@@ -19,7 +19,9 @@ case "${1:-native}" in
     screenshots) archs=($(uname -m)); output=screenshots ;;
     *) echo "Usage: $0 [native|universal|screenshots]" >&2; exit 2 ;;
 esac
-flags=(-swift-version 5 -Osize -whole-module-optimization -module-name Ledge -Xlinker -dead_strip)
+sparkle=$(Scripts/sparkle.sh)
+flags=(-F "$sparkle" -framework Sparkle -Xlinker -rpath -Xlinker @executable_path/../Frameworks
+       -swift-version 5 -Osize -whole-module-optimization -module-name Ledge -Xlinker -dead_strip)
 if [[ "$output" = screenshots ]]; then flags+=(-D SCREENSHOTS); fi
 slices=()
 for cpu in "${archs[@]}"; do
@@ -33,9 +35,23 @@ for cpu in "${archs[@]}"; do
 done
 binary="$app/Contents/MacOS/Ledge"
 xcrun lipo -create "${slices[@]}" -output "$binary"
-sign=(--force --sign "${SIGN_IDENTITY:--}" --identifier "$identifier" --options runtime)
+framework="$app/Contents/Frameworks/Sparkle.framework"
+mkdir -p "$app/Contents/Frameworks"
+ditto --norsrc --noextattr "$sparkle/Sparkle.framework" "$framework"
+cp "$sparkle/LICENSE" "$app/Contents/Resources/Sparkle-LICENSE"
+# This app is unsandboxed. Omit sandbox-only helpers and development files.
+for part in XPCServices Headers PrivateHeaders Modules; do
+    rm -rf "$framework/$part" "$framework/Versions/B/$part"
+done
+sign=(--force --sign "${SIGN_IDENTITY:--}")
+# Ad hoc signatures lack a Team ID for hardened runtime library validation.
+if [[ "${SIGN_IDENTITY:--}" != "-" ]]; then sign+=(--options runtime); fi
 if [[ "${SIGN_IDENTITY:--}" = 'Developer ID Application:'* ]]; then sign+=(--timestamp); else sign+=(--timestamp=none); fi
-codesign "${sign[@]}" "$app"
+for part in Autoupdate Updater.app; do
+    codesign "${sign[@]}" "$framework/Versions/B/$part"
+done
+codesign "${sign[@]}" "$framework"
+codesign "${sign[@]}" --identifier "$identifier" "$app"
 codesign --verify --strict --all-architectures "$app"
 xcrun lipo -archs "$binary"
 dest="$PWD/.build/$output"

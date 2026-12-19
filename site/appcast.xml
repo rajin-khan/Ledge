@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Ledge</title>
+    <item>
+      <title>Ledge 1.6.0</title>
+      <sparkle:version>9</sparkle:version>
+      <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>10.15</sparkle:minimumSystemVersion>
+      <description sparkle:format="plain-text"><![CDATA[Check for Updates… is now in the menu bar. Ledge checks daily while it runs and asks before installing. Turn off automatic checks in General.
+If you use 1.5.0 or earlier, install this release manually once.]]></description>
+      <enclosure url="https://github.com/rajin-khan/Ledge/releases/download/v1.6.0/Ledge-1.6.0-universal.zip" type="application/octet-stream" length="1307442" sparkle:edSignature="6wvVOnYlpX+R9xcYoeEVs8mFQp5invdUa5Iggqc32VSANTPcaKFSypOSu3yxUk54RBnV2qUC73ywqnQPP4VvDA=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: 7X8r798omPEdXQ2Cq/qANu9+JIemHy7Tc4Vc62lObnL+WEuJ8ZSJ2girmZ+EwTzbM6FkSki7+Xcs80ngjKf+Aw==
+length: 1241
+-->

@@ -43,9 +43,13 @@ Open the [latest release](https://github.com/rajin-khan/Ledge/releases/latest) a
 
 If macOS blocks the app before it opens, see the [installation guide](Docs/Installation.md#grant-access).
 
+## Updates
+
+Already using 1.5.0 or earlier? [Install the latest release](#install) once. From 1.6.0 on, choose **Check for Updates…** in the menu bar. Ledge also checks daily while running and asks before installing. To check only when you choose, turn off **Automatically check for updates** in General.
+
 ## Build from source
 
-Use a Mac with a recent Xcode installation. Run these commands in the folder containing this README. The build downloads no dependencies.
+Use a Mac with a recent Xcode installation. Run these commands in the folder containing this README. The first build downloads [Sparkle 2.9.6](https://github.com/sparkle-project/Sparkle/releases/tag/2.9.6) from GitHub and verifies its SHA-256 checksum.
 
 ```sh
 make test
@@ -61,7 +65,7 @@ The Intel build targets macOS Catalina 10.15 and the Apple silicon build targets
 
 Ledge selects one trackpad at a time. Haptics need a compatible Force Touch trackpad. Support for brightness keys and seeking depends on the hardware and player.
 
-Apple's private MultitouchSupport and MediaRemote interfaces can change between macOS releases. Ledge processes gestures locally. It has no account, analytics, network client or automatic updater. [What Ledge reads and stores](SECURITY.md)
+Apple's private MultitouchSupport and MediaRemote interfaces can change between macOS releases. Ledge processes gestures locally. It has no accounts or analytics. Sparkle checks a signed update feed on Vercel and downloads updates from GitHub. [What Ledge reads and stores](SECURITY.md)
 
 ## Guides
 

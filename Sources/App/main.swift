@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import Sparkle
 import SwiftUI
 
 #if SCREENSHOTS
@@ -10,7 +11,8 @@ import SwiftUI
 #else
     let previewPath: String? = nil
 #endif
-final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelegate {
+final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemValidation, NSWindowDelegate {
+    private var updates: SPUStandardUpdaterController!
     private var status: NSStatusItem!
     private var window: NSWindow?
     private let prefs = Preferences(demo: previewPath != nil)
@@ -40,6 +42,10 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         let menu = NSMenu()
         menu.delegate = self
         status.menu = menu
+        updates = SPUStandardUpdaterController(
+            startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+        prefs.automaticChecks = updates.updater.automaticallyChecksForUpdates
+        prefs.updater = updates.updater
         prefs.changed = { [weak self] in self?.preferencesChanged() }
         Input.shared.failed = { [weak self] in self?.refresh() }
         let nc = NSWorkspace.shared.notificationCenter
@@ -126,9 +132,18 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         ).target = self
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target =
             self
+        menu.addItem(withTitle: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+            .target = self
         menu.addItem(.separator())
         menu.addItem(
             withTitle: "Quit Ledge", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+    }
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        item.action != #selector(checkForUpdates) || updates.updater.canCheckForUpdates
+    }
+    @objc private func checkForUpdates() {
+        NSApp.activate(ignoringOtherApps: true)
+        updates.checkForUpdates(nil)
     }
     @objc private func toggle() { prefs.value.paused.toggle() }
     private func makeWindow() -> NSWindow {

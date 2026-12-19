@@ -4,7 +4,7 @@ The universal app targets macOS 10.15 on Intel and macOS 11 on Apple silicon. Tr
 
 ## Choose one copy
 
-Find the DMG, ZIP and SHA256SUMS on the [releases page](https://github.com/rajin-khan/Ledge/releases). The 1.5.0 downloads have ad hoc signatures and lack Apple notarization. macOS may block the first launch. To check a download, run `shasum -a 256` followed by its filename and compare the result with the matching line in SHA256SUMS.
+Find the DMG, ZIP and SHA256SUMS on the [releases page](https://github.com/rajin-khan/Ledge/releases). The 1.6.0 downloads have ad hoc signatures and lack Apple notarization. macOS may block the first launch. To check a download, run `shasum -a 256` followed by its filename and compare the result with the matching line in SHA256SUMS.
 
 - **DMG**. Open the disk image, drag Ledge onto Applications and eject the image.
 - **ZIP**. Extract the archive and move Ledge.app to Applications.
@@ -26,7 +26,9 @@ On macOS 13 or later, use **General → Open at login** in Ledge. On earlier sys
 
 ## Update
 
-Version 1.5 removes the Windows tab. Ledge ignores the old window and Dock preferences. A corner previously assigned to **Center window** becomes **None**. You can assign a new action in Corners.
+From 1.6.0, choose **Check for Updates…** from the menu bar. To check manually only, turn off **Automatically check for updates** in General. Otherwise, Ledge checks about once a day while running. Choose Install Update to download the new version, then follow the prompt to relaunch.
+
+If you use 1.5.0 or earlier, install a newer release manually once. You can also use these steps if an update fails.
 
 Quit from the menu bar, replace the old app in the same folder, then reopen it. Ledge keeps its preferences in the same domain across releases. A change of signing identity can invalidate an existing Accessibility entry even when the switch looks on.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+
+- Check for Updates… is now in the menu bar. Ledge checks daily while it runs and asks before installing. Turn off automatic checks in General.
+- If you use 1.5.0 or earlier, install this release manually once.
+
 ## 1.5.0
 
 - Removed two-finger title bar and Dock gestures, window tiling and shared divider resizing. Ledge no longer subscribes to scrolling or dragging, inspects windows or keeps a window history.

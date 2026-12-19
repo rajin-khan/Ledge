@@ -4,7 +4,7 @@ Start with a gesture you can reproduce. For example, "a second finger changes th
 
 ## Local setup
 
-Use a Mac with Xcode selected as the active developer directory. The deployment targets are 10.15 on Intel and 11.0 on Apple silicon. Use availability checks for newer APIs. Use a recent Xcode to build, even if the test Mac runs an older OS. The build uses Swift in Swift 5 language mode, Clang, and the macOS SDK. It fetches no dependencies.
+Use a Mac with Xcode selected as the active developer directory. The deployment targets are 10.15 on Intel and 11.0 on Apple silicon. Use availability checks for newer APIs. Use a recent Xcode to build, even if the test Mac runs an older OS. The build uses Swift in Swift 5 language mode, Clang, and the macOS SDK. The first app build fetches Sparkle from GitHub and verifies its checksum. Gesture tests run offline. Forks should replace the feed URL and public key before distribution.
 
 ```sh
 make test

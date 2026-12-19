@@ -17,7 +17,7 @@ cleanup() {
 trap cleanup EXIT
 check_bundle() {
     local bundle="$1"
-    codesign --verify --all-architectures --strict --verbose "$bundle"
+    codesign --verify --deep --all-architectures --strict --verbose "$bundle"
     plutil -lint "$bundle/Contents/Info.plist"
     [[ "$(plutil -extract CFBundleShortVersionString raw "$bundle/Contents/Info.plist")" = "$version" ]]
     [[ -s "$bundle/Contents/Resources/Ledge.icns" && -x "$bundle/Contents/MacOS/Ledge" ]]
@@ -32,12 +32,19 @@ check_bundle() {
             return 1
         }
     done
+    local framework="$bundle/Contents/Frameworks/Sparkle.framework"
+    for part in Sparkle Autoupdate Updater.app/Contents/MacOS/Updater; do
+        archs=$(xcrun lipo -archs "$framework/$part")
+        [[ "$archs" = "arm64 x86_64" || "$archs" = "x86_64 arm64" ]]
+    done
+    [[ -x "$framework/Autoupdate" && -d "$framework/Updater.app" && ! -e "$framework/XPCServices" ]]
+    [[ -s "$bundle/Contents/Resources/Sparkle-LICENSE" ]]
     cmp "$bundle/Contents/Resources/LICENSE" LICENSE
     local asset
     for asset in Trackpad.svg LeckerliOne-Regular.ttf OFL.txt; do
         cmp "$bundle/Contents/Resources/$asset" "Resources/$asset"
     done
-    diff -qr "$app" "$bundle"
+    diff --no-dereference -qr "$app" "$bundle"
 }
 (cd "$folder" && shasum -a 256 -c SHA256SUMS)
 check_bundle "$app"
