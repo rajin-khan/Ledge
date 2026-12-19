@@ -36,3 +36,5 @@ The [macOS workflow](https://github.com/rajin-khan/Ledge/actions/workflows/macos
 - Include the macOS version, architecture, trackpad model and the checks you actually ran. Mention anything untested.
 
 Read the [architecture notes](Docs/Architecture.md) before changing input handling. See [security reporting](SECURITY.md) for sensitive reports. Source contributions use the [MIT license](LICENSE).
+
+Please follow the [code of conduct](CODE_OF_CONDUCT.md) in issues and pull requests.
