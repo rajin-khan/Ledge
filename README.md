@@ -13,10 +13,6 @@
   <a href="Docs/Gestures.md">Gesture guide</a>
 </p>
 
-<p align="center">
-  <img src="Docs/Images/Edges.png" width="410" alt="Ledge edge assignments, width and sensitivity settings">
-</p>
-
 Ledge lives in the menu bar. Start a slide near an edge and macOS shows its usual volume or brightness indicator. Start in the middle and the pointer moves as usual.
 
 | Gesture | Default action |
