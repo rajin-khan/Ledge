@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/rajin-khan/Ledge/security/advisories/new
+    about: Share sensitive details only with the maintainer.
+  - name: Installation and troubleshooting
+    url: https://github.com/rajin-khan/Ledge/blob/main/Docs/Installation.md
+    about: Check permissions, update Ledge or troubleshoot gestures.

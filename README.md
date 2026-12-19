@@ -3,7 +3,15 @@
 </p>
 <h1 align="center">Ledge</h1>
 <p align="center">Slide a finger along your Mac's trackpad to change the volume, dim the screen or skip a song.</p>
-<p align="center">macOS 10.15+ on Intel · 11+ on Apple silicon · Swift and C · MIT</p>
+<p align="center">macOS · Apple silicon and Intel · MIT</p>
+<p align="center">
+  <a href="https://github.com/rajin-khan/Ledge/releases/latest"><strong>Download Ledge</strong></a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="Docs/Gestures.md">Gesture guide</a>
+</p>
+
+> [!WARNING]
+> Apple has not notarized the 1.4.1 downloads. macOS may block first launch. You can [build a local copy](#build-from-source) with Xcode.
 
 <p align="center">
   <img src="Docs/Images/Edges.png" width="410" alt="Ledge edge assignments, width and sensitivity settings">
@@ -25,9 +33,15 @@ Ledge checks how much of the trackpad your hand covers and ignores broad touches
 
 Hold **Shift and Option** for finer volume and brightness changes. Open **General** to try Light, Medium or Strong haptics. Choose **Pause Gestures** from the menu bar to take a break.
 
-## Get started
+## Install
 
-The easiest way to try the source is to build locally with Xcode's command line tools. Run these commands in the folder containing this README.
+Open the [latest release](https://github.com/rajin-khan/Ledge/releases/latest) and download the universal DMG. Drag Ledge into Applications, eject the disk image and open the installed app.
+
+Click **Open Settings** and review the [Accessibility permission](SECURITY.md). Ledge uses it to send media keys, hold the pointer during slides and move windows. See the [installation guide](Docs/Installation.md) for permissions, updates and troubleshooting.
+
+## Build from source
+
+Use a Mac with a recent Xcode installation. Run these commands in the folder containing this README. The build downloads no dependencies.
 
 ```sh
 make test
@@ -35,11 +49,7 @@ make build
 open .build/native/Ledge.app
 ```
 
-For a permanent install, quit Ledge, copy the app to Applications and open that copy before granting access. If you have a DMG, drag Ledge onto the Applications shortcut, eject the disk image and open Ledge from Applications.
-
-**First launch.** Click **Open Settings** and allow Ledge in the Accessibility list under Privacy & Security. Some macOS versions call this **Device Control and Data Access**. Ledge uses this permission to send media key events, hold the pointer during slides and move windows.
-
-Local builds use ad hoc signatures. macOS may block downloaded copies without Developer ID notarization. Build from reviewed source or use a notarized release. See the [installation guide](Docs/Installation.md) for updates and permission issues.
+To keep this build, quit Ledge and copy `.build/native/Ledge.app` to Applications. Open that copy before granting access.
 
 ## Compatibility and privacy
 

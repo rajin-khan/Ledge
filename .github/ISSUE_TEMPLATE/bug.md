@@ -1,6 +1,7 @@
 ---
 name: Bug report
 about: Describe a gesture or setting that behaves unexpectedly
+labels: bug
 ---
 
 ## Steps to reproduce

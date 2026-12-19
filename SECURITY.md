@@ -12,6 +12,6 @@ To stop gesture processing, choose **Pause Gestures** or quit Ledge. To revoke a
 
 ## Report a security issue
 
-Use the repository's private vulnerability reporting option if available. If it is unavailable, open a public issue asking the maintainer for a private channel. Keep exploit details and private data out of that issue.
+Use [GitHub's private reporting form](https://github.com/rajin-khan/Ledge/security/advisories/new). Keep vulnerability details and private data out of public issues.
 
 Include the Ledge and macOS versions, hardware model, permission state, reproduction steps and impact in the private report. Remove personal paths, window titles, recordings and credentials.

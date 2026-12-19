@@ -13,7 +13,7 @@ Local packaging uses ad hoc signatures. It makes no uploads. A development build
 
 ## Developer ID distribution
 
-Before offering a download to the public, use an Apple Developer ID Application certificate and a Keychain profile for Apple's notary service. See Apple's [notarization requirements](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) and [command-line workflow](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow).
+For a notarized download, use an Apple Developer ID Application certificate and a Keychain profile for Apple's notary service. See Apple's [notarization requirements](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) and [command-line workflow](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow).
 
 The following command submits the app and disk image to Apple. Replace the example values with the certificate's exact common name and the existing profile name. Keep private keys, app-specific passwords and profiles out of the source tree.
 
@@ -35,6 +35,7 @@ The script signs the universal app with the hardened runtime, submits a temporar
 - Tile and restore a resizable window. Try a diagonal swipe, cancel a preview, resize a shared edge and cycle Dock windows.
 - Check pause, resume, sleep, wake, login item registration and permission revocation.
 - Confirm the release archives contain no personal certificate, developer paths or unrelated files. A public Developer ID signature should identify the intended publisher.
+- For an ad hoc release, put a warning above the downloads explaining that macOS may block first launch. Link to the source build instructions.
 - Publish the verified DMG, app ZIP and their matching SHA256SUMS together. Describe any untested configurations in the release notes.
 
 The repository needs only the source, scripts, tests, documentation, icon resources and project configuration. Exclude .build and dist. No packaging step creates a repository or publishes a release.

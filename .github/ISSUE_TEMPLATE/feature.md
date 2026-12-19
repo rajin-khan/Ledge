@@ -1,6 +1,7 @@
 ---
 name: Feature request
 about: Suggest a change to a gesture or setting
+labels: enhancement
 ---
 
 ## What task are you trying to do?

@@ -4,6 +4,8 @@ The universal app targets macOS 10.15 on Intel and macOS 11 on Apple silicon. Tr
 
 ## Choose one copy
 
+Find the DMG, ZIP and SHA256SUMS on the [releases page](https://github.com/rajin-khan/Ledge/releases). The 1.4.1 downloads have ad hoc signatures and lack Apple notarization. macOS may block the first launch. To check a download, run `shasum -a 256` followed by its filename and compare the result with the matching line in SHA256SUMS.
+
 - **DMG**. Open the disk image, drag Ledge onto Applications and eject the image.
 - **ZIP**. Extract the archive and move Ledge.app to Applications.
 - **Source**. Run `make test` and `make build` in the top-level source folder. Copy `.build/native/Ledge.app` to Applications. Finder's Go to Folder shortcut is Shift-Command-G.

@@ -14,6 +14,8 @@ open .build/native/Ledge.app
 
 Quit other copies of Ledge first. Tests run without Accessibility permission. For manual testing, grant access only to the app you built and trust. If the grant stops working after rebuilding, see [installation](Docs/Installation.md).
 
+The [macOS workflow](https://github.com/rajin-khan/Ledge/actions/workflows/macos.yml) runs `make package` on pull requests and pushes to main. It runs the tests, builds both architectures and checks the app in the ZIP and mounted DMG. It does not publish downloads.
+
 ## Where to work
 
 | Change | Start here |
